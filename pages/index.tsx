@@ -123,7 +123,9 @@ const Home: NextPage<HomeProps> = ({ pages, navigation, settings }) => {
   )
 }
 
-export const getServerSideProps = async (): Promise<{ props: HomeProps }> => {
+// Fetched at build time so invalid CMS content fails the build and the last
+// working deployment stays live. TinaCMS commits to main trigger a rebuild.
+export const getStaticProps = async (): Promise<{ props: HomeProps }> => {
   const pages = await client.queries.page({
     relativePath: `index.mdx`,
   })
