@@ -5,10 +5,11 @@
   "engines": {
     "node": "22"
   },
+  "packageManager": "pnpm@10.25.0",
   "scripts": {
     "dev": "TINA_PUBLIC_IS_LOCAL=true tinacms dev -c \"next dev\"",
-    "build": "tinacms build && next build",
-    "start": "tinacms build && next start",
+    "build": "node --env-file-if-exists=.env.local node_modules/@tinacms/cli/bin/tinacms build && next build",
+    "start": "node --env-file-if-exists=.env.local node_modules/@tinacms/cli/bin/tinacms build && next start",
     "lint": "next lint"
   },
   "dependencies": {
@@ -22,14 +23,14 @@
     "react-dom": "19.0.0",
     "react-scroll-parallax": "^3.4.5",
     "react-snowfall": "^2.2.0",
-    "tinacms": "^2.5.2",
+    "tinacms": "^3.15.2",
     "typopo": "^2.5.2",
     "use-onclickoutside": "^0.4.0",
     "utility-types": "^3.10.0"
   },
   "devDependencies": {
     "@emotion/babel-preset-css-prop": "^11.2.0",
-    "@tinacms/cli": "^1.7.0",
+    "@tinacms/cli": "^4.0.5",
     "@types/node": "^22.10.2",
     "@types/react": "19.0.1",
     "@types/react-dom": "19.0.2",
@@ -38,5 +39,11 @@
     "eslint-config-next": "^15.5.28",
     "prettier": "^2.5.1",
     "typescript": "5.7.2"
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild"
+    ]
   }
 }
