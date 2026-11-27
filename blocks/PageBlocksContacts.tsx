@@ -55,7 +55,7 @@ const Contacts: React.FC<PageBlocksContacts> = ({
         <TinaMarkdown
           content={richText}
           components={{
-            p: (props?: { children: JSX.Element }) => (
+            p: (props?: { children: React.JSX.Element }) => (
               <p
                 css={css`
                   color: white;
